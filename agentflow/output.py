@@ -20,10 +20,7 @@ class Output:
         :param flow_name: The name of the flow.
         :type flow_name: str
         """
-        self.base_path = os.path.join(os.path.dirname(__file__), "outputs")
-        self.timestamp = datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
-        self.output_path = os.path.join(self.base_path, f"{flow_name}_{self.timestamp}")
-        os.makedirs(self.output_path, exist_ok=True)
+        pass
 
     def save(self, file_name: str, file_contents: Union[str, list, dict]) -> str:
         """
@@ -36,16 +33,4 @@ class Output:
         :return: The path to the saved file.
         :rtype: str
         """
-        file_path = os.path.join(self.output_path, file_name)
-        mode = "w"
-        if isinstance(file_contents, str):
-            data_to_write = file_contents
-        elif isinstance(file_contents, (list, dict)):
-            data_to_write = json.dumps(file_contents, indent=4)
-        else:
-            raise TypeError("file_contents must be of type str, list, or dict")
-
-        with open(file_path, mode) as f:
-            f.write(data_to_write)
-
-        return file_path
+        pass

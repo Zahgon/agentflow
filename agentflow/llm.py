@@ -35,8 +35,7 @@ class LLM:
         """
         Initializes the LLM object by loading the environment variables and setting the OpenAI API key.
         """
-        load_dotenv()
-        openai.api_key = os.getenv("OPENAI_API_KEY")
+        pass
 
     @retry(wait=wait_exponential(multiplier=1, min=4, max=10))
     def respond(
@@ -57,9 +56,4 @@ class LLM:
         :return: The response from the language model.
         :rtype: Any
         """
-        openai_args = {k: v for k, v in vars(settings).items() if v is not None}
-        openai_args["messages"] = messages
-        if functions:
-            openai_args["functions"] = functions
-        response = openai.ChatCompletion.create(**openai_args)
-        return response.choices[0].message
+        pass

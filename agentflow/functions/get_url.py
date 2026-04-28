@@ -16,26 +16,7 @@ class GetUrl(BaseFunction):
         :return: A dictionary that defines the function.
         :rtype: dict
         """
-        return {
-            "name": "get_url",
-            "description": "Fetch the contents of a URL.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "url": {
-                        "type": "string",
-                        "description": "The URL to fetch content from.",
-                    },
-                    "format": {
-                        "type": "string",
-                        "enum": ["html", "text"],
-                        "default": "html",
-                        "description": "The format of the returned content. If 'html', the full HTML will be returned. If 'text', only the text will be returned.",
-                    },
-                },
-                "required": ["url"],
-            },
-        }
+        pass
 
     def execute(self, url: str, format: str = "html") -> str:
         """
@@ -48,17 +29,4 @@ class GetUrl(BaseFunction):
         :return: The contents of the URL.
         :rtype: str
         """
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3"
-        }
-        response = requests.get(url, headers=headers)
-        if response.status_code == 200:
-            if format == "html":
-                return response.text
-            elif format == "text":
-                soup = BeautifulSoup(response.text, "html.parser")
-                return soup.get_text()
-        else:
-            raise Exception(
-                f"Failed to fetch URL. HTTP status code: {response.status_code}"
-            )
+        pass

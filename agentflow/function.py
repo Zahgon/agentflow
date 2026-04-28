@@ -60,10 +60,7 @@ class Function:
         :param output: The output object.
         :type output: Output
         """
-        self.module = importlib.import_module(f"agentflow.functions.{function_name}")
-        function_class_name = function_name.replace("_", " ").title().replace(" ", "")
-        self.function_class = getattr(self.module, function_class_name)
-        self.instance = self.function_class(output)
+        pass
 
     @property
     def definition(self) -> dict:
@@ -73,7 +70,7 @@ class Function:
         :return: The definition of the function instance.
         :rtype: dict
         """
-        return self.instance.get_definition()
+        pass
 
     def execute(self, args_json: str) -> str:
         """
@@ -84,5 +81,4 @@ class Function:
         :return: The result of the function execution.
         :rtype: str
         """
-        args_dict = json.loads(args_json)
-        return self.instance.execute(**args_dict)
+        pass

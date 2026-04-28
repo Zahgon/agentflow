@@ -23,20 +23,7 @@ class CreateImage(BaseFunction):
         :return: A dictionary that defines the function.
         :rtype: dict
         """
-        return {
-            "name": "create_image",
-            "description": "Creates an image from a description. Returns the path to the image.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "prompt": {
-                        "type": "string",
-                        "description": "The prompt that describes the image. Be specific and detailed about the content and style of the image.",
-                    }
-                },
-                "required": ["prompt"],
-            },
-        }
+        pass
 
     def execute(self, prompt: str, n: int = 1, size: str = "1024x1024") -> str:
         """
@@ -51,11 +38,7 @@ class CreateImage(BaseFunction):
         :return: The path to the image.
         :rtype: str
         """
-        image_name = self._generate_image_name(prompt)
-        image_url = self._create_image(prompt, n, size)
-        image_path = f"{self.output.output_path}/{image_name}"
-        self._download_and_save_image(image_url, image_path)
-        return image_path
+        pass
 
     def _generate_image_name(self, prompt: str) -> str:
         """
@@ -66,8 +49,7 @@ class CreateImage(BaseFunction):
         :return: The name of the image file.
         :rtype: str
         """
-        timestamp = str(time.time())
-        return hashlib.sha256((prompt + timestamp).encode()).hexdigest() + ".png"
+        pass
 
     def _create_image(self, prompt: str, n: int, size: str) -> str:
         """
@@ -82,8 +64,7 @@ class CreateImage(BaseFunction):
         :return: The URL of the image.
         :rtype: str
         """
-        response = openai.Image.create(prompt=prompt, n=n, size=size)
-        return response["data"][0]["url"]
+        pass
 
     def _download_and_save_image(self, image_url: str, image_path: str) -> None:
         """
@@ -94,6 +75,4 @@ class CreateImage(BaseFunction):
         :param image_path: The path to the image.
         :type image_path: str
         """
-        image_data = requests.get(image_url).content
-        with open(image_path, "wb") as handler:
-            handler.write(image_data)
+        pass

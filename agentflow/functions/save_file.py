@@ -17,24 +17,7 @@ class SaveFile(BaseFunction):
         :return: A dictionary that defines the function.
         :rtype: dict
         """
-        return {
-            "name": "save_file",
-            "description": "Saves a file. Returns the path to the file.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_name": {
-                        "type": "string",
-                        "description": "The name of the file, including its extension. For example, test.txt.",
-                    },
-                    "file_contents": {
-                        "type": "string",
-                        "description": "The contents of the file.",
-                    },
-                },
-                "required": ["file_name", "file_contents"],
-            },
-        }
+        pass
 
     def execute(self, file_name: str, file_contents: str) -> str:
         """
@@ -47,4 +30,4 @@ class SaveFile(BaseFunction):
         :return: The name of the saved file.
         :rtype: str
         """
-        return self.output.save(file_name, file_contents)
+        pass

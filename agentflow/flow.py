@@ -41,14 +41,7 @@ class Flow:
     """
 
     def __init__(self, name: str, variables: dict = None, flows_path: str = None):
-        self.name = name
-        self.flows_path = flows_path or os.path.join(os.path.dirname(__file__), "flows")
-        self._load_flow(name)
-        self._validate_and_format_messages(variables or {})
-        self.output = Output(name)
-        self.messages = self._get_initial_messages()
-        self.functions = self._get_functions()
-        self.llm = LLM()
+        pass
 
     def _load_flow(self, name: str) -> None:
         """
@@ -58,20 +51,7 @@ class Flow:
         :type name: str
         :raises FileNotFoundError: If the JSON file does not exist.
         """
-
-        file_path = f"{self.flows_path}/{name}.json"
-
-        if not os.path.exists(file_path):
-            raise FileNotFoundError(f"File not found: {file_path}.")
-
-        with open(file_path, "r") as file:
-            data = json.load(file)
-
-        self.system_message = data.get("system_message")
-        self.tasks = [
-            Task(task["action"], Settings(**task.get("settings", {})))
-            for task in data.get("tasks", [])
-        ]
+        pass
 
     def _validate_and_format_messages(self, variables: dict) -> None:
         """
@@ -81,25 +61,7 @@ class Flow:
         :type variables: dict
         :raises ValueError: If there are extra or missing variables.
         """
-        all_messages = [self.system_message] + [task.action for task in self.tasks]
-        all_variables = set(
-            match.group(1)
-            for message in all_messages
-            if message
-            for match in re.finditer(
-                r"{([^{}]+)}", message.replace("{{", "").replace("}}", "")
-            )
-        )
-
-        extra_variables = set(variables.keys()) - all_variables
-        if extra_variables:
-            raise ValueError(f"Extra variables provided: {extra_variables}.")
-
-        missing_variables = all_variables - set(variables.keys())
-        if missing_variables:
-            raise ValueError(f"Missing variable values for: {missing_variables}.")
-
-        self._format_messages(variables)
+        pass
 
     def _format_messages(self, variables: dict) -> None:
         """
@@ -108,11 +70,7 @@ class Flow:
         :param variables: Variables to be used in the flow.
         :type variables: dict
         """
-        if self.system_message:
-            self.system_message = self._format_message(self.system_message, variables)
-        for task in self.tasks:
-            if task.action:
-                task.action = self._format_message(task.action, variables)
+        pass
 
     @staticmethod
     def _format_message(message: str, variables: dict) -> str:
@@ -126,7 +84,7 @@ class Flow:
         :return: The formatted message.
         :rtype: str
         """
-        return message.format(**variables).replace("{{", "{").replace("}}", "}")
+        pass
 
     def run(self):
         """
@@ -134,20 +92,7 @@ class Flow:
 
         The flow is processed by the LLM and the results are saved in a JSON file.
         """
-
-        print(f"Running flow: {self.name}.")
-
-        for task in self.tasks:
-            pre_task_messages_length = len(self.messages)
-            try:
-                self._process_task(task)
-                logging.info(self.messages[pre_task_messages_length:])
-            except Exception as e:
-                logging.error(e)
-                return
-
-        self.output.save("messages.json", self.messages)
-        print(f"Output folder: {self.output.output_path}")
+        pass
 
     def _get_initial_messages(self) -> list:
         """
@@ -156,20 +101,13 @@ class Flow:
         :return: A list of initial messages.
         :rtype: list
         """
-        messages = []
-        if self.system_message:
-            messages.append({"role": "system", "content": self.system_message})
-        return messages
+        pass
 
     def _get_functions(self) -> list:
         """
         Get function definitions for tasks with function calls.
         """
-        return [
-            Function(task.settings.function_call, self.output).definition
-            for task in self.tasks
-            if task.settings.function_call is not None
-        ]
+        pass
 
     def _process_task(self, task: Task):
         """
@@ -178,20 +116,7 @@ class Flow:
         :param task: The task to be processed.
         :type task: Task
         """
-        self.messages.append({"role": "user", "content": task.action})
-
-        task.settings.function_call = (
-            "none"
-            if task.settings.function_call is None
-            else {"name": task.settings.function_call}
-        )
-
-        message = self.llm.respond(task.settings, self.messages, self.functions)
-
-        if message.content:
-            self._process_message(message)
-        elif message.function_call:
-            self._process_function_call(message, task)
+        pass
 
     def _process_message(self, message) -> None:
         """
@@ -200,7 +125,7 @@ class Flow:
         :param message: The message from the assistant.
         :type message: Message
         """
-        self.messages.append({"role": "assistant", "content": message.content})
+        pass
 
     def _process_function_call(self, message, task: Task) -> None:
         """
@@ -211,25 +136,4 @@ class Flow:
         :param task: The task to be processed.
         :type task: Task
         """
-        self.messages.append(
-            {
-                "role": "assistant",
-                "content": message.content,
-                "function_call": {
-                    "name": message.function_call.name,
-                    "arguments": message.function_call.arguments,
-                },
-            }
-        )
-        function = Function(message.function_call.name, self.output)
-        function_content = function.execute(message.function_call.arguments)
-        self.messages.append(
-            {
-                "role": "function",
-                "content": function_content,
-                "name": message.function_call.name,
-            }
-        )
-        task.settings.function_call = "none"
-        message = self.llm.respond(task.settings, self.messages, self.functions)
-        self._process_message(message)
+        pass
